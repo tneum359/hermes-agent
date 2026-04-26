@@ -25,6 +25,7 @@ const StreamingAssistant = memo(function StreamingAssistant({
   cols,
   compact,
   detailsMode,
+  detailsModeCommandOverride,
   progress,
   sections,
   t
@@ -52,6 +53,7 @@ const StreamingAssistant = memo(function StreamingAssistant({
           <ToolTrail
             activity={progress.activity}
             busy={busy}
+            commandOverride={detailsModeCommandOverride}
             detailsMode={detailsMode}
             outcome={progress.outcome}
             reasoning={progress.reasoning}
@@ -142,6 +144,7 @@ const TranscriptPane = memo(function TranscriptPane({
             cols={composer.cols}
             compact={ui.compact}
             detailsMode={ui.detailsMode}
+            detailsModeCommandOverride={ui.detailsModeCommandOverride}
             progress={progress}
             sections={ui.sections}
             t={ui.theme}
@@ -353,6 +356,7 @@ interface StreamingAssistantProps {
   cols: number
   compact?: boolean
   detailsMode: DetailsMode
+  detailsModeCommandOverride: boolean
   progress: AppLayoutProgressProps
   sections?: SectionVisibility
   t: Theme
